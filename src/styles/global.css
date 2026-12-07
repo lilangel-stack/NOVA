@@ -352,6 +352,28 @@ blockquote {
   backdrop-filter: none;
 }
 
+/* Soft borderless top gradient veil so links stay legible over bright scrolled headings */
+.navbar--transparent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--nav-height) + 28px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.94) 0%,
+    rgba(5, 5, 5, 0.76) 58%,
+    rgba(5, 5, 5, 0) 100%
+  );
+}
+
+.navbar--transparent .navbar__link {
+  color: #e5e5ea;
+}
+
 .navbar__inner {
   height: 100%;
   display: flex;

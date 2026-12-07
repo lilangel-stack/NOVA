@@ -219,7 +219,7 @@ export default function Headphones3D({
     let isVisible = true;
     let currentExplode = mode === 'exploded' && motionStateRef?.current ? motionStateRef.current.explode ?? 0 : preset.baseExplode;
     let lastActivePiece = -1;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     // Reusable vectors for zero-GC 60fps camera tracking & 3D->2D callout projection
     const currentCamPos = camera.position.clone();
@@ -303,7 +303,7 @@ export default function Headphones3D({
       }
 
       rafId = window.requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (performance.now() - startTime) * 0.001;
 
       // Smooth pointer damping
       pointer.currentX += (pointer.targetX - pointer.currentX) * 0.06;
@@ -412,7 +412,6 @@ export default function Headphones3D({
         const entry = entries[0];
         isVisible = Boolean(entry?.isIntersecting);
         if (isVisible && rafId === null) {
-          clock.getDelta();
           animate();
         } else if (!isVisible && rafId !== null) {
           window.cancelAnimationFrame(rafId);
