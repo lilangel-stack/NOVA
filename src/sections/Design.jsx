@@ -1,9 +1,16 @@
 import { useRef } from 'react';
 import SectionTitle from '../components/SectionTitle.jsx';
-import HeadphonesSvg from '../components/HeadphonesSvg.jsx';
+import HeadphonesRender from '../components/HeadphonesRender.jsx';
 import { DESIGN_CONTENT } from '../data/content.js';
 import { useGSAP } from '../animations/gsapSetup.js';
 import { animateDesign } from '../animations/scrollAnimations.js';
+
+const DESIGN_SHOT_MAP = {
+  metallic: 'metallic',
+  materials: 'side',
+  craftsmanship: 'detail',
+  ergonomics: 'ergonomics',
+};
 
 /**
  * S5 · Design and Materials
@@ -51,8 +58,8 @@ export default function Design() {
               >
                 <div className="design-item__media design-reveal">
                   <div className="design-item__media-inner">
-                    <HeadphonesSvg
-                      view={item.visualView}
+                    <HeadphonesRender
+                      shot={DESIGN_SHOT_MAP[item.id] || 'metallic'}
                       className="design-item__svg"
                       ariaLabel={item.visualAlt}
                     />

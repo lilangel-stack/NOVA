@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react';
-import HeadphonesSvg from '../components/HeadphonesSvg.jsx';
+import HeadphonesRender from '../components/HeadphonesRender.jsx';
 import HeadphonesStage from '../components/HeadphonesStage.jsx';
 import { TECHNOLOGY_CONTENT } from '../data/content.js';
 import { useGSAP } from '../animations/gsapSetup.js';
@@ -21,7 +21,8 @@ export default function Technology() {
     explode: 0,
     rotY: -0.35,
     rotX: 0.08,
-    scale: 1,
+    scale: 0.48,
+    posY: -0.42,
     activePiece: -1,
     focusZoom: 0,
     calloutOpacity: 0,
@@ -122,7 +123,7 @@ export default function Technology() {
           <div className="tech-spatial__ring tech-spatial__ring--2" />
           <div className="tech-spatial__ring tech-spatial__ring--3" />
           <div className="tech-spatial__product-ghost">
-            <HeadphonesSvg view={spatialFeature.visualView} decorative />
+            <HeadphonesRender shot="spatial" decorative />
           </div>
         </div>
 
@@ -155,8 +156,8 @@ export default function Technology() {
 
           <div className="tech-stat__media tech-reveal">
             <div className="tech-parallax">
-              <HeadphonesSvg
-                view={batteryFeature.visualView}
+              <HeadphonesRender
+                shot="side"
                 className="tech-stat__svg"
                 ariaLabel={batteryFeature.visualAlt}
               />

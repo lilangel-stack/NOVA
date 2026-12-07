@@ -375,10 +375,12 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
       }
 
       if (explodeMotionState) {
+        // Start small & tucked cleanly below the intro header so there is zero text overlap
         explodeMotionState.explode = 0;
         explodeMotionState.rotY = -0.35;
         explodeMotionState.rotX = 0.08;
-        explodeMotionState.scale = isDesktop ? 1.0 : 0.94;
+        explodeMotionState.scale = isDesktop ? 0.48 : 0.5;
+        explodeMotionState.posY = isDesktop ? -0.42 : -0.32;
         explodeMotionState.activePiece = -1;
         explodeMotionState.focusZoom = 0;
         explodeMotionState.calloutOpacity = 0;
@@ -421,13 +423,15 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
       }
 
       if (explodeMotionState) {
-        // Phase 1 (0.00 -> 0.78): progressive 5-piece disassembly & close-up camera focus
+        // Phase 1 (0.00 -> 0.78): grow from small -> full size while disassembling & framing each piece
         disassemblyTl
           .to(
             explodeMotionState,
             {
+              scale: isDesktop ? 0.96 : 0.9,
+              posY: -0.05,
               explode: 0.28,
-              rotY: -0.78,
+              rotY: -0.76,
               rotX: 0.14,
               focusZoom: 1,
               duration: 0.09,
@@ -440,14 +444,14 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
               calloutOpacity: 1,
               duration: 0.04,
             },
-            0.07
+            0.075
           )
           .to(
             explodeMotionState,
             {
               explode: 1,
-              rotY: -0.84,
-              rotX: 0.16,
+              rotY: -0.82,
+              rotX: 0.15,
               duration: 0.69,
             },
             0.09
@@ -466,6 +470,7 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
             explodeMotionState,
             {
               explode: 0,
+              scale: isDesktop ? 1.0 : 0.94,
               rotX: 0.08,
               duration: 0.08,
             },
@@ -475,7 +480,7 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
           .to(
             explodeMotionState,
             {
-              rotY: -0.84 + Math.PI * 2,
+              rotY: -0.82 + Math.PI * 2,
               duration: 0.15,
               ease: 'power1.inOut',
             },

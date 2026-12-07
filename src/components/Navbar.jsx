@@ -13,8 +13,19 @@ const PINNED_ANCHORS = new Set(['#producto', '#tecnologia', '#inmersion']);
 const Navbar = forwardRef(function Navbar(_, ref) {
   const { scrollTo, stop, start } = useLenis();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const toggleBtnRef = useRef(null);
   const firstMobileLinkRef = useRef(null);
+
+  // Turn header transparent once scrolling starts so it never interferes with sticky/pinned stages
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Close mobile menu on Escape and manage focus / scroll lock
   useEffect(() => {
@@ -79,7 +90,10 @@ const Navbar = forwardRef(function Navbar(_, ref) {
   };
 
   return (
-    <header ref={ref} className="navbar">
+    <header
+      ref={ref}
+      className={`navbar ${isScrolled && !menuOpen ? 'navbar--transparent' : ''}`.trim()}
+    >
       <div className="container navbar__inner">
         <a
           href="#inicio"

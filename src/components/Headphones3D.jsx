@@ -126,10 +126,18 @@ export default function Headphones3D({
     const model = createNovaProModel();
     scene.add(model.root);
 
-    // Initial resting state
-    model.root.rotation.set(preset.baseRotX, preset.baseRotY, 0);
-    model.root.scale.setScalar(preset.baseScale);
-    model.setExplode(preset.baseExplode);
+    // Initial resting state (respects initial GSAP motionStateRef so frame 0 matches exact start)
+    const initState = !isReducedMotion ? motionStateRef?.current : null;
+    model.root.rotation.set(
+      initState?.rotX ?? preset.baseRotX,
+      initState?.rotY ?? preset.baseRotY,
+      initState?.rotZ ?? 0
+    );
+    model.root.scale.setScalar(initState?.scale ?? preset.baseScale);
+    if (typeof initState?.posY === 'number') {
+      model.root.position.y = initState.posY;
+    }
+    model.setExplode(initState?.explode ?? preset.baseExplode);
     if (mode === 'exploded' && isReducedMotion) {
       model.root.rotation.set(0.16, -0.78, 0);
       model.root.position.x = -0.36;
@@ -265,11 +273,11 @@ export default function Headphones3D({
           `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${sx.toFixed(1)} ${midY.toFixed(1)} L ${anchorEndX.toFixed(1)} ${anchorEndY.toFixed(1)}`
         );
       } else {
-        const cardW = Math.min(360, stageW * 0.34);
+        const cardW = Math.min(350, stageW * 0.32);
         const cardH = cardEl.offsetHeight || 156;
         const cardX = Math.min(
           stageW - cardW - 44,
-          Math.max(sx + 108, stageW * 0.56)
+          Math.max(sx + 135, stageW * 0.62)
         );
         const cardY = Math.max(
           92,
@@ -334,6 +342,8 @@ export default function Headphones3D({
           external && typeof external.rotX === 'number' ? external.rotX : preset.baseRotX;
         const targetScale =
           external && typeof external.scale === 'number' ? external.scale : preset.baseScale;
+        const targetPosY =
+          external && typeof external.posY === 'number' ? external.posY : -0.05;
 
         const pointerMult = nextActivePiece >= 0 ? 0.06 : 0.12;
         const targetRotY = baseRotY + pointer.currentX * pointerMult;
@@ -343,25 +353,26 @@ export default function Headphones3D({
         model.root.rotation.x += (targetRotX - model.root.rotation.x) * 0.14;
         const nextScale = model.root.scale.x + (targetScale - model.root.scale.x) * 0.14;
         model.root.scale.setScalar(nextScale);
-        model.root.position.y = -0.05;
+        model.root.position.y += (targetPosY - model.root.position.y) * 0.14;
 
-        // Live macro camera close-up onto each individual component during disassembly,
-        // pulling back smoothly to centered studio frame for the final 360° spin.
+        // Balanced medium close-up camera tracking each component while keeping the
+        // full headphone context visible (no cramped cropping), pulling back cleanly
+        // to full centered studio framing for the intro and final 360° spin.
         const isCompact = (container.clientWidth || window.innerWidth) <= 768;
         const focusStrength =
           external && typeof external.focusZoom === 'number' ? external.focusZoom : 0;
 
         if (nextActivePiece >= 0 && focusStrength > 0.01 && model.getPieceWorldPosition(nextActivePiece, pieceWorldPos)) {
           if (isCompact) {
-            targetLookAt.set(pieceWorldPos.x, pieceWorldPos.y - 0.34, pieceWorldPos.z);
-            targetCamPos.set(pieceWorldPos.x + 0.18, pieceWorldPos.y - 0.06, pieceWorldPos.z + 3.25);
+            targetLookAt.set(pieceWorldPos.x * 0.65, pieceWorldPos.y - 0.25, pieceWorldPos.z);
+            targetCamPos.set(pieceWorldPos.x * 0.65 + 0.25, pieceWorldPos.y + 0.12, pieceWorldPos.z + 4.95);
           } else {
-            targetLookAt.set(pieceWorldPos.x + 0.44, pieceWorldPos.y, pieceWorldPos.z);
-            targetCamPos.set(pieceWorldPos.x + 0.56, pieceWorldPos.y + 0.24, pieceWorldPos.z + 2.65);
+            targetLookAt.set(pieceWorldPos.x * 0.6 + 0.72, pieceWorldPos.y + 0.14, pieceWorldPos.z);
+            targetCamPos.set(pieceWorldPos.x * 0.6 + 0.85, pieceWorldPos.y + 0.32, pieceWorldPos.z + 4.45);
           }
         } else {
           targetLookAt.set(0, -0.05, 0);
-          targetCamPos.set(0, 0.14, isCompact ? 6.4 : 5.75);
+          targetCamPos.set(0, 0.14, isCompact ? 6.8 : 6.15);
         }
 
         currentCamPos.lerp(targetCamPos, 0.1);

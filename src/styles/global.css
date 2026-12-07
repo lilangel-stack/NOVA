@@ -280,6 +280,11 @@ blockquote {
   height: 100%;
 }
 
+.headphones-render {
+  display: block;
+  object-fit: contain;
+}
+
 /* SectionTitle */
 .section-title {
   display: flex;
@@ -326,6 +331,10 @@ blockquote {
   height: var(--nav-height);
   background-color: var(--nav-bg-fallback);
   border-bottom: var(--border-hairline);
+  transition:
+    background-color var(--duration-base) var(--ease-out-smooth),
+    border-color var(--duration-base) var(--ease-out-smooth),
+    backdrop-filter var(--duration-base) var(--ease-out-smooth);
 }
 
 @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
@@ -334,6 +343,13 @@ blockquote {
     -webkit-backdrop-filter: saturate(160%) blur(18px);
     backdrop-filter: saturate(160%) blur(18px);
   }
+}
+
+.navbar--transparent {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .navbar__inner {

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import HeadphonesSvg from '../components/HeadphonesSvg.jsx';
+import HeadphonesRender from '../components/HeadphonesRender.jsx';
 import { IMMERSION_CONTENT } from '../data/content.js';
 import { useGSAP } from '../animations/gsapSetup.js';
 import { animateImmersion } from '../animations/scrollAnimations.js';
@@ -37,7 +37,7 @@ export default function Immersion() {
           <div className="immersion__bokeh-layer" aria-hidden="true" />
           <div className="immersion__horizon-glow" aria-hidden="true" />
           <div className="immersion__silhouette" aria-hidden="true">
-            <HeadphonesSvg view="front" rimLight decorative className="immersion__svg" />
+            <HeadphonesRender shot="immersion" decorative className="immersion__svg" />
           </div>
         </div>
 
