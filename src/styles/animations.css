@@ -1,0 +1,66 @@
+/* Keyframe animations, GPU-safe helpers, and reduced-motion overrides */
+
+@keyframes ambientBreathe {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+  }
+  50% {
+    opacity: 0.76;
+    transform: translate3d(-50%, -50%, 0) scale(1.04);
+  }
+}
+
+@keyframes scrollCuePulse {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(0, 7px, 0);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ambient-breathe {
+  animation: ambientBreathe var(--duration-ambient) var(--ease-in-out-smooth)
+    infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollCuePulse 2.4s var(--ease-in-out-smooth) infinite;
+}
+
+/* Temporary will-change utility toggled only while actively animating */
+.is-animating-transform {
+  will-change: transform, opacity;
+}
+
+.is-animating-clip {
+  will-change: clip-path, transform;
+}
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ambient-breathe,
+  .animate-scroll-cue {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,76 @@
+import { useRef } from 'react';
+import SectionTitle from '../components/SectionTitle.jsx';
+import HeadphonesSvg from '../components/HeadphonesSvg.jsx';
+import { DESIGN_CONTENT } from '../data/content.js';
+import { useGSAP } from '../animations/gsapSetup.js';
+import { animateDesign } from '../animations/scrollAnimations.js';
+
+/**
+ * S5 · Design and Materials
+ * Asymmetric editorial flow with generous negative space, varied product views,
+ * legible minimalist captions, and subtle differential parallax across layers.
+ */
+export default function Design() {
+  const sectionRef = useRef(null);
+
+  useGSAP(
+    () => {
+      animateDesign(sectionRef.current);
+    },
+    { scope: sectionRef }
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      id={DESIGN_CONTENT.id}
+      aria-labelledby="design-heading"
+      className="design"
+    >
+      <div className="container container--wide">
+        <div className="design__header">
+          <SectionTitle
+            id="design-heading"
+            title={DESIGN_CONTENT.sectionLabel}
+            size="h2"
+          />
+        </div>
+
+        <div className="design__editorial">
+          {DESIGN_CONTENT.items.map((item, index) => {
+            const isOffset = index % 2 === 1;
+            const speed = isOffset ? 'medium' : 'slow';
+
+            return (
+              <article
+                key={item.id}
+                data-parallax-speed={speed}
+                className={`design-item design-item--${item.id} ${
+                  isOffset ? 'design-item--offset' : ''
+                }`}
+              >
+                <div className="design-item__media design-reveal">
+                  <div className="design-item__media-inner">
+                    <HeadphonesSvg
+                      view={item.visualView}
+                      className="design-item__svg"
+                      ariaLabel={item.visualAlt}
+                    />
+                  </div>
+                </div>
+
+                <div className="design-item__caption design-reveal">
+                  <span className="design-item__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="design-item__title">{item.title}</h3>
+                  <p className="design-item__description">{item.description}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,110 @@
+/* Design tokens for NOVA PRO — dark luxury audio aesthetic */
+
+:root {
+  /* Color palette */
+  --color-bg: #050505;
+  --color-bg-reveal: #0f1115;
+  --color-surface: #151515;
+  --color-surface-elevated: #1d1d1f;
+  --color-text: #f5f5f7;
+  --color-muted: #86868b;
+  --color-muted-high: #a1a1a6;
+
+  /* Metallic silver accent (flat + subtle gradients) */
+  --color-accent: #c8c8ce;
+  --color-accent-bright: #e8e8ed;
+  --color-accent-dark: #8e8e93;
+  --color-accent-gradient: linear-gradient(
+    135deg,
+    #e8e8ed 0%,
+    #a1a1a6 48%,
+    #d2d2d7 100%
+  );
+  --color-accent-gradient-vertical: linear-gradient(
+    180deg,
+    #f5f5f7 0%,
+    #c8c8ce 55%,
+    #86868b 100%
+  );
+
+  /* Hairlines & overlays */
+  --border-hairline: 1px solid rgba(255, 255, 255, 0.08);
+  --border-hairline-strong: 1px solid rgba(255, 255, 255, 0.16);
+  --scrim-dark: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.45) 0%,
+    rgba(5, 5, 5, 0.72) 55%,
+    rgba(5, 5, 5, 0.92) 100%
+  );
+  --nav-bg-fallback: rgba(10, 10, 12, 0.94);
+  --nav-bg-glass: rgba(10, 10, 12, 0.72);
+
+  /* Typography */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Fluid type scale (body strictly >= 16px, captions 12–13px) */
+  --text-display: clamp(2.75rem, 7.2vw, 6.25rem);
+  --text-h1: clamp(2.375rem, 5.8vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 4vw, 3.375rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-stat: clamp(4.5rem, 13vw, 10.5rem);
+  --text-body-lg: clamp(1.125rem, 1.35vw, 1.375rem);
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);
+  --text-caption: 0.8125rem; /* 13px */
+  --text-micro: 0.75rem; /* 12px — legal notes only */
+
+  /* Line heights */
+  --leading-display: 1.02;
+  --leading-heading: 1.08;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+
+  /* Letter spacing */
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.16em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4.5rem;   /* 72px */
+  --space-9: 6.5rem;   /* 104px */
+  --space-10: 9rem;    /* 144px */
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-wide: 1380px;
+  --container-gutter: clamp(1.25rem, 4vw, 3rem); /* >= 20px mobile */
+  --nav-height: 64px;
+  --section-py: clamp(5rem, 11vw, 9.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion tokens (CSS transitions & shared timing reference for GSAP) */
+  --duration-fast: 0.22s;
+  --duration-base: 0.45s;
+  --duration-enter: 0.9s;
+  --duration-ambient: 7.5s;
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1); /* Matches power3.out feel */
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 10;
+  --z-nav: 50;
+  --z-modal: 80;
+  --z-skip: 100;
+}
