@@ -9,8 +9,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
 const MODE_PRESETS = {
   hero: {
-    cameraZ: 5.5,
-    cameraY: 0.08,
+    cameraZ: 6.35,
+    cameraY: 0.02,
     baseRotY: -0.44,
     baseRotX: 0.08,
     baseScale: 1.0,
@@ -19,8 +19,8 @@ const MODE_PRESETS = {
     svgFallbackView: 'front',
   },
   reveal: {
-    cameraZ: 5.6,
-    cameraY: 0.05,
+    cameraZ: 6.25,
+    cameraY: 0.02,
     baseRotY: -0.52,
     baseRotX: 0.1,
     baseScale: 1.0,
@@ -39,8 +39,8 @@ const MODE_PRESETS = {
     svgFallbackView: 'exploded',
   },
   cta: {
-    cameraZ: 5.5,
-    cameraY: 0.04,
+    cameraZ: 6.25,
+    cameraY: 0.02,
     baseRotY: -0.35,
     baseRotX: 0.06,
     baseScale: 1.0,
@@ -59,6 +59,7 @@ const MODE_PRESETS = {
  */
 export default function Headphones3D({
   mode = 'hero',
+  finish = 'silver',
   motionStateRef = null,
   calloutRefs = null,
   className = '',
@@ -66,9 +67,20 @@ export default function Headphones3D({
   interactive = true,
 }) {
   const containerRef = useRef(null);
+  const modelRef = useRef(null);
+  const renderOnceRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const isReducedMotion = useReducedMotion();
   const preset = MODE_PRESETS[mode] || MODE_PRESETS.hero;
+
+  // Update 3D metallic finish live without recreating the WebGL context
+  useEffect(() => {
+    if (!modelRef.current) return;
+    modelRef.current.setFinish(finish);
+    if (isReducedMotion) {
+      renderOnceRef.current?.();
+    }
+  }, [finish, isReducedMotion]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -124,6 +136,8 @@ export default function Headphones3D({
 
     // Procedural NOVA PRO 3D model
     const model = createNovaProModel();
+    model.setFinish(finish);
+    modelRef.current = model;
     scene.add(model.root);
 
     // Initial resting state (respects initial GSAP motionStateRef so frame 0 matches exact start)
@@ -181,6 +195,7 @@ export default function Headphones3D({
     const renderSingleFrame = () => {
       renderer.render(scene, camera);
     };
+    renderOnceRef.current = renderSingleFrame;
 
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -199,10 +214,11 @@ export default function Headphones3D({
     });
     resizeObserver.observe(container);
 
-    // Reduced motion: single crisp static frame, zero RAF loop
-    if (isReducedMotion) {
+      if (isReducedMotion) {
       renderSingleFrame();
       return () => {
+        modelRef.current = null;
+        renderOnceRef.current = null;
         resizeObserver.disconnect();
         renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
         model.dispose();
@@ -435,6 +451,8 @@ export default function Headphones3D({
         container.removeEventListener('pointerleave', handlePointerLeave);
       }
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+      modelRef.current = null;
+      renderOnceRef.current = null;
       model.dispose();
       envRT.dispose();
       renderer.dispose();

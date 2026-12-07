@@ -16,6 +16,7 @@ const FALLBACK_VIEW = {
  */
 export default function HeadphonesStage({
   mode = 'hero',
+  finish = 'silver',
   motionStateRef = null,
   calloutRefs = null,
   className = '',
@@ -37,6 +38,7 @@ export default function HeadphonesStage({
     >
       <Headphones3D
         mode={mode}
+        finish={finish}
         motionStateRef={motionStateRef}
         calloutRefs={calloutRefs}
         className={className}

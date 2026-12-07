@@ -702,11 +702,40 @@ export function createNovaProModel() {
     return true;
   };
 
+  /**
+   * Switches the metallic exterior finish in real time ('silver' | 'graphite').
+   */
+  const FINISH_PALETTES = {
+    silver: {
+      aluminum: 0xd8dae0,
+      aluminumBright: 0xecedf2,
+      roughness: 0.23,
+    },
+    graphite: {
+      aluminum: 0x3b3f48,
+      aluminumBright: 0x5c6270,
+      roughness: 0.28,
+    },
+  };
+
+  const setFinish = (finishId = 'silver') => {
+    const palette = FINISH_PALETTES[finishId] || FINISH_PALETTES.silver;
+    aluminumMat.color.setHex(palette.aluminum);
+    aluminumMat.roughness = palette.roughness;
+    aluminumBrightMat.color.setHex(palette.aluminumBright);
+
+    // Sync showcase right earcup cloned aluminum materials too
+    pieceMaterials[0][0].color.setHex(palette.aluminum);
+    pieceMaterials[0][0].roughness = palette.roughness;
+    pieceMaterials[0][1].color.setHex(palette.aluminumBright);
+    pieceMaterials[3][1].color.setHex(palette.aluminum);
+  };
+
   const dispose = () => {
     geometries.forEach((g) => g.dispose());
     materials.forEach((m) => m.dispose());
     textures.forEach((t) => t.dispose());
   };
 
-  return { root, setExplode, setActivePiece, getPieceWorldPosition, dispose };
+  return { root, setExplode, setActivePiece, getPieceWorldPosition, setFinish, dispose };
 }

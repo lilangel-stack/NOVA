@@ -1489,6 +1489,361 @@ blockquote {
 }
 
 /* ========================================================================== */
+/* DEDICATED BUY PAGE (NOVA PRO PRODUCT STORE VIEW)                           */
+/* ========================================================================== */
+
+.buy-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.buy-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted-high);
+  transition: color var(--duration-fast) var(--ease-out-smooth);
+}
+
+.buy-header__back:hover {
+  color: var(--color-text);
+}
+
+.buy-main {
+  flex: 1;
+  padding-top: calc(var(--nav-height) + var(--space-7));
+}
+
+.buy-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.buy-hero__visual {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 45%,
+    #17181d 0%,
+    #0b0b0e 65%,
+    #050505 100%
+  );
+  border: var(--border-hairline);
+  overflow: hidden;
+}
+
+.buy-hero__glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 82%;
+  height: 82%;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(
+    circle,
+    rgba(232, 232, 237, 0.14) 0%,
+    rgba(161, 161, 166, 0.04) 45%,
+    rgba(5, 5, 5, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.buy-hero__stage {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  min-height: 360px;
+}
+
+.buy-hero__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.buy-hero__title {
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+}
+
+.buy-hero__subtitle {
+  font-size: var(--text-body-lg);
+  color: var(--color-muted-high);
+  max-width: 44ch;
+}
+
+.buy-hero__price-block {
+  padding-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.buy-hero__price {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.buy-hero__price-note {
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+}
+
+.buy-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.buy-option__label {
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.buy-option__value {
+  color: var(--color-text);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.buy-finishes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.buy-finish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline-strong);
+  background-color: var(--color-surface);
+  color: var(--color-muted-high);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-smooth),
+    color var(--duration-fast) var(--ease-out-smooth),
+    background-color var(--duration-fast) var(--ease-out-smooth);
+}
+
+.buy-finish-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.buy-finish-btn--active {
+  border-color: var(--color-accent-bright);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+
+.buy-finish-btn__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.buy-summary-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.buy-qty {
+  display: inline-flex;
+  align-items: center;
+  border: var(--border-hairline-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.buy-qty__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+}
+
+.buy-qty__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.buy-qty__value {
+  min-width: 36px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.buy-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.buy-total__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.buy-hero__cta .btn {
+  width: 100%;
+}
+
+.buy-confirmation {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid rgba(232, 232, 237, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.buy-confirmation__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent-bright);
+}
+
+.buy-confirmation__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.buy-confirmation__meta {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.buy-confirmation__detail {
+  font-size: 0.9375rem;
+  color: var(--color-muted-high);
+}
+
+.buy-confirmation__reset {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.buy-perks {
+  padding-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.buy-perk {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted-high);
+}
+
+/* What's in the box */
+.buy-box {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.buy-box__title {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text);
+  margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.buy-box__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem);
+  border-top: var(--border-hairline);
+}
+
+.buy-box__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: var(--border-hairline);
+}
+
+.buy-box__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline);
+  background-color: var(--color-surface);
+  color: var(--color-accent-bright);
+  flex-shrink: 0;
+}
+
+.buy-box__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.buy-box__item-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+.buy-box__item-desc {
+  font-size: var(--text-body);
+  color: var(--color-muted);
+}
+
+/* ========================================================================== */
 /* RESPONSIVE BREAKPOINTS (<=1440, <=1024, <=768, <=480)                      */
 /* ========================================================================== */
 
@@ -1536,6 +1891,14 @@ blockquote {
   .tech-stat__grid {
     grid-template-columns: 1fr;
     gap: var(--space-7);
+  }
+
+  .buy-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .buy-hero__visual {
+    position: static;
   }
 
   .tech-stat__media {
@@ -1609,6 +1972,10 @@ blockquote {
     grid-template-columns: 1fr;
   }
 
+  .buy-box__grid {
+    grid-template-columns: 1fr;
+  }
+
   .footer__inner {
     flex-direction: column;
     align-items: flex-start;
@@ -1679,6 +2046,14 @@ blockquote {
 
   .cta-modal__panel {
     padding: var(--space-6) var(--space-5);
+  }
+
+  .buy-finishes {
+    grid-template-columns: 1fr;
+  }
+
+  .buy-total {
+    align-items: flex-start;
   }
 }
 

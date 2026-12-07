@@ -197,6 +197,62 @@ export const FINAL_CTA_CONTENT = {
   },
 };
 
+export const BUY_PAGE_CONTENT = {
+  backLabel: 'Volver a NOVA PRO',
+  eyebrow: 'Edición de estudio',
+  title: 'Comprar NOVA PRO',
+  subtitle: 'Cancelación de ruido inteligente, audio espacial 360° y hasta 40 horas de autonomía.',
+  unitPrice: 299,
+  currency: 'USD',
+  priceNote: 'Precio ficticio de referencia · Impuestos incluidos',
+  finishLabel: 'Acabado',
+  finishes: [
+    { id: 'silver', name: 'Plata anodizado', swatch: '#d2d2d7' },
+    { id: 'graphite', name: 'Grafito oscuro', swatch: '#2c2c32' },
+  ],
+  quantityLabel: 'Cantidad',
+  totalLabel: 'Total estimado',
+  confirmButtonLabel: 'Confirmar pedido',
+  confirmation: {
+    title: 'Pedido conceptual registrado',
+    detail:
+      'Gracias por explorar NOVA PRO. Este es un producto ficticio creado con fines demostrativos; no se ha realizado ningún cargo real.',
+    resetLabel: 'Modificar selección',
+  },
+  perks: [
+    { id: 'shipping', icon: 'Truck', label: 'Envío exprés gratuito' },
+    { id: 'warranty', icon: 'ShieldCheck', label: 'Garantía limitada de 2 años' },
+    { id: 'returns', icon: 'RotateCcw', label: 'Devolución gratuita en 30 días' },
+  ],
+  inTheBoxTitle: 'Qué incluye la caja',
+  inTheBox: [
+    {
+      id: 'headphones',
+      icon: 'Headphones',
+      name: 'Audífonos NOVA PRO',
+      description: 'Chasis de aluminio anodizado con almohadillas viscoelásticas instaladas.',
+    },
+    {
+      id: 'case',
+      icon: 'Briefcase',
+      name: 'Estuche rígido de viaje',
+      description: 'Carcasa compacta de polímero técnico con interior de microfibra protectora.',
+    },
+    {
+      id: 'usbc',
+      icon: 'Cable',
+      name: 'Cable USB-C a USB-C (1.2 m)',
+      description: 'Cable trenzado de alta durabilidad compatible con carga rápida.',
+    },
+    {
+      id: 'docs',
+      icon: 'BookOpen',
+      name: 'Cable auxiliar 3.5 mm y guía',
+      description: 'Conexión analógica de baja latencia y documentación de inicio rápido.',
+    },
+  ],
+};
+
 export const FOOTER_CONTENT = {
   brand: 'NOVA',
   disclaimer:

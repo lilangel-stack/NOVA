@@ -1,0 +1,257 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  BookOpen,
+  Briefcase,
+  Cable,
+  Check,
+  Headphones,
+  Minus,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  Truck,
+} from 'lucide-react';
+import Button from '../components/Button.jsx';
+import Footer from '../components/Footer.jsx';
+import HeadphonesStage from '../components/HeadphonesStage.jsx';
+import { BUY_PAGE_CONTENT, FINAL_CTA_CONTENT, SITE_META } from '../data/content.js';
+
+const ICON_MAP = {
+  Truck,
+  ShieldCheck,
+  RotateCcw,
+  Headphones,
+  Briefcase,
+  Cable,
+  BookOpen,
+};
+
+/**
+ * Dedicated product purchase page for NOVA PRO.
+ * Displays the live 3D studio showcase, price, finish/quantity configurator,
+ * conceptual order confirmation, and "What's in the box" breakdown.
+ */
+export default function BuyPage({ onBack }) {
+  const [selectedFinish, setSelectedFinish] = useState(BUY_PAGE_CONTENT.finishes[0].id);
+  const [quantity, setQuantity] = useState(1);
+  const [orderConfirmed, setOrderConfirmed] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const currentFinish =
+    BUY_PAGE_CONTENT.finishes.find((f) => f.id === selectedFinish) ||
+    BUY_PAGE_CONTENT.finishes[0];
+  const totalPrice = BUY_PAGE_CONTENT.unitPrice * quantity;
+
+  return (
+    <div className="buy-page">
+      <a className="skip-link" href="#buy-main-content">
+        {SITE_META.skipToContent}
+      </a>
+
+      {/* Minimalist purchase header */}
+      <header className="navbar">
+        <div className="container navbar__inner">
+          <button type="button" className="buy-header__back" onClick={onBack}>
+            <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span>{BUY_PAGE_CONTENT.backLabel}</span>
+          </button>
+
+          <span className="navbar__brand-text" aria-label={SITE_META.productName}>
+            {SITE_META.brand}
+          </span>
+        </div>
+      </header>
+
+      <main id="buy-main-content" tabIndex={-1} className="buy-main">
+        {/* Product showcase & configurator */}
+        <section
+          aria-labelledby="buy-page-heading"
+          className="container buy-hero"
+        >
+          <div className="buy-hero__visual">
+            <div className="buy-hero__glow" aria-hidden="true" />
+            <HeadphonesStage
+              mode="cta"
+              finish={selectedFinish}
+              className="buy-hero__stage"
+              ariaLabel={FINAL_CTA_CONTENT.productAlt}
+            />
+          </div>
+
+          <div className="buy-hero__panel">
+            <span className="eyebrow">{BUY_PAGE_CONTENT.eyebrow}</span>
+            <h1 id="buy-page-heading" className="buy-hero__title">
+              {BUY_PAGE_CONTENT.title}
+            </h1>
+            <p className="buy-hero__subtitle">{BUY_PAGE_CONTENT.subtitle}</p>
+
+            <div className="buy-hero__price-block hairline-bottom">
+              <p className="buy-hero__price text-silver">
+                ${BUY_PAGE_CONTENT.unitPrice} {BUY_PAGE_CONTENT.currency}
+              </p>
+              <p className="buy-hero__price-note">{BUY_PAGE_CONTENT.priceNote}</p>
+            </div>
+
+            {/* Finish selector */}
+            <div className="buy-option">
+              <span className="buy-option__label">
+                {BUY_PAGE_CONTENT.finishLabel}:{' '}
+                <strong className="buy-option__value">{currentFinish.name}</strong>
+              </span>
+              <div className="buy-finishes" role="group" aria-label={BUY_PAGE_CONTENT.finishLabel}>
+                {BUY_PAGE_CONTENT.finishes.map((finish) => {
+                  const active = finish.id === selectedFinish;
+                  return (
+                    <button
+                      key={finish.id}
+                      type="button"
+                      className={`buy-finish-btn ${active ? 'buy-finish-btn--active' : ''}`}
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSelectedFinish(finish.id);
+                        setOrderConfirmed(false);
+                      }}
+                    >
+                      <span
+                        className="buy-finish-btn__swatch"
+                        style={{ backgroundColor: finish.swatch }}
+                        aria-hidden="true"
+                      />
+                      <span>{finish.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quantity selector & dynamic total */}
+            <div className="buy-summary-row">
+              <div className="buy-option">
+                <span className="buy-option__label">{BUY_PAGE_CONTENT.quantityLabel}</span>
+                <div className="buy-qty">
+                  <button
+                    type="button"
+                    className="buy-qty__btn"
+                    aria-label="Disminuir cantidad"
+                    disabled={quantity <= 1}
+                    onClick={() => {
+                      setQuantity((q) => Math.max(1, q - 1));
+                      setOrderConfirmed(false);
+                    }}
+                  >
+                    <Minus size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                  <span className="buy-qty__value" aria-live="polite">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    className="buy-qty__btn"
+                    aria-label="Aumentar cantidad"
+                    disabled={quantity >= 5}
+                    onClick={() => {
+                      setQuantity((q) => Math.min(5, q + 1));
+                      setOrderConfirmed(false);
+                    }}
+                  >
+                    <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="buy-total">
+                <span className="buy-option__label">{BUY_PAGE_CONTENT.totalLabel}</span>
+                <p className="buy-total__value">
+                  ${totalPrice} {BUY_PAGE_CONTENT.currency}
+                </p>
+              </div>
+            </div>
+
+            {/* Primary CTA or conceptual confirmation */}
+            {!orderConfirmed ? (
+              <div className="buy-hero__cta">
+                <Button
+                  variant="primary"
+                  onClick={() => setOrderConfirmed(true)}
+                >
+                  {BUY_PAGE_CONTENT.confirmButtonLabel}
+                </Button>
+              </div>
+            ) : (
+              <div className="buy-confirmation" role="status" aria-live="polite">
+                <div className="buy-confirmation__header">
+                  <Check size={18} strokeWidth={2} aria-hidden="true" />
+                  <h2 className="buy-confirmation__title">
+                    {BUY_PAGE_CONTENT.confirmation.title}
+                  </h2>
+                </div>
+                <p className="buy-confirmation__meta">
+                  {quantity} × NOVA PRO · {currentFinish.name} · ${totalPrice}{' '}
+                  {BUY_PAGE_CONTENT.currency}
+                </p>
+                <p className="buy-confirmation__detail">
+                  {BUY_PAGE_CONTENT.confirmation.detail}
+                </p>
+                <button
+                  type="button"
+                  className="buy-confirmation__reset"
+                  onClick={() => setOrderConfirmed(false)}
+                >
+                  {BUY_PAGE_CONTENT.confirmation.resetLabel}
+                </button>
+              </div>
+            )}
+
+            {/* Service perks */}
+            <ul className="buy-perks hairline-top">
+              {BUY_PAGE_CONTENT.perks.map((perk) => {
+                const Icon = ICON_MAP[perk.icon];
+                return (
+                  <li key={perk.id} className="buy-perk">
+                    {Icon && <Icon size={17} strokeWidth={1.6} aria-hidden="true" />}
+                    <span>{perk.label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* What's in the box */}
+        <section
+          aria-labelledby="in-the-box-heading"
+          className="buy-box hairline-top"
+        >
+          <div className="container">
+            <h2 id="in-the-box-heading" className="buy-box__title">
+              {BUY_PAGE_CONTENT.inTheBoxTitle}
+            </h2>
+
+            <ul className="buy-box__grid">
+              {BUY_PAGE_CONTENT.inTheBox.map((item) => {
+                const Icon = ICON_MAP[item.icon];
+                return (
+                  <li key={item.id} className="buy-box__item">
+                    <span className="buy-box__icon" aria-hidden="true">
+                      {Icon && <Icon size={22} strokeWidth={1.55} />}
+                    </span>
+                    <div className="buy-box__copy">
+                      <h3 className="buy-box__item-name">{item.name}</h3>
+                      <p className="buy-box__item-desc">{item.description}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
