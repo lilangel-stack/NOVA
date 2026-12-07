@@ -27,17 +27,29 @@
     #86868b 100%
   );
 
-  /* Hairlines & overlays */
-  --border-hairline: 1px solid rgba(255, 255, 255, 0.08);
-  --border-hairline-strong: 1px solid rgba(255, 255, 255, 0.16);
+  /* Hairlines, glassmorphism & overlays */
+  --border-hairline: 1px solid rgba(255, 255, 255, 0.09);
+  --border-hairline-strong: 1px solid rgba(255, 255, 255, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.048);
+  --glass-bg-hover: rgba(255, 255, 255, 0.082);
+  --glass-bg-deep: rgba(16, 18, 24, 0.58);
+  --glass-bg-fallback: rgba(18, 20, 26, 0.92);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.14);
+  --glass-border-strong: 1px solid rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-blur-sm: blur(12px) saturate(145%);
   --scrim-dark: linear-gradient(
     180deg,
     rgba(5, 5, 5, 0.45) 0%,
     rgba(5, 5, 5, 0.72) 55%,
     rgba(5, 5, 5, 0.92) 100%
   );
-  --nav-bg-fallback: rgba(10, 10, 12, 0.94);
-  --nav-bg-glass: rgba(10, 10, 12, 0.72);
+  --nav-bg-fallback: rgba(10, 11, 15, 0.94);
+  --nav-bg-glass: rgba(14, 16, 22, 0.56);
 
   /* Typography */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
