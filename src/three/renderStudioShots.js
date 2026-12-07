@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createNovaProModel, createStudioEnvironment } from './createNovaProModel.js';
+import { createProductModel } from './createEcosystemModels.js';
 
 /**
  * Curated studio camera presets for each editorial section.
@@ -174,4 +175,102 @@ export function getStudioShots() {
   });
 
   return cachedShotsPromise;
+}
+
+const CATALOG_PRESETS = {
+  'nova-pro': { cameraZ: 6.2, rotX: 0.08, rotY: -0.45 },
+  'nova-buds': { cameraZ: 4.5, rotX: 0.14, rotY: -0.35 },
+  'nova-sound': { cameraZ: 4.9, rotX: 0.24, rotY: -0.4 },
+  'nova-dac': { cameraZ: 4.9, rotX: 0.14, rotY: -0.48 },
+};
+
+let cachedCatalogPromise = null;
+
+/**
+ * Renders studio showcase PNGs for all 4 NOVA ecosystem products in a single
+ * temporary offscreen WebGL pass (0 persistent WebGL contexts on the Store Home).
+ */
+export function getCatalogShots() {
+  if (cachedCatalogPromise) {
+    return cachedCatalogPromise;
+  }
+
+  cachedCatalogPromise = new Promise((resolve) => {
+    if (typeof document === 'undefined') {
+      resolve(null);
+      return;
+    }
+
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      resolve(null);
+      return;
+    }
+
+    const width = 760;
+    const height = 760;
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const envRT = createStudioEnvironment(renderer, true);
+    scene.environment = envRT.texture;
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
+    keyLight.position.set(4.5, 5.5, 5.5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd8e2f5, 2.8);
+    rimLight.position.set(-5.5, 3.2, -4.5);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0x8e95a6, 0.9);
+    fillLight.position.set(0, -4.5, 3.5);
+    scene.add(fillLight);
+
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+    const results = {};
+
+    try {
+      Object.entries(CATALOG_PRESETS).forEach(([productId, preset]) => {
+        const model = createProductModel(productId);
+        scene.add(model.root);
+        camera.position.set(0, 0.04, preset.cameraZ);
+        camera.lookAt(0, 0, 0);
+        model.root.rotation.set(preset.rotX, preset.rotY, 0);
+        model.root.updateMatrixWorld(true);
+
+        renderer.render(scene, camera);
+        results[productId] = {
+          src: renderer.domElement.toDataURL('image/png'),
+          width,
+          height,
+        };
+
+        scene.remove(model.root);
+        model.dispose();
+      });
+    } catch {
+      envRT.dispose();
+      renderer.dispose();
+      resolve(null);
+      return;
+    }
+
+    envRT.dispose();
+    renderer.dispose();
+    resolve(results);
+  });
+
+  return cachedCatalogPromise;
 }

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import HeadphonesSvg from './HeadphonesSvg.jsx';
 import {
-  createNovaProModel,
   createStudioEnvironment,
 } from '../three/createNovaProModel.js';
+import { createProductModel } from '../three/createEcosystemModels.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
 const MODE_PRESETS = {
@@ -58,6 +58,7 @@ const MODE_PRESETS = {
  * - Disposes all GPU geometries, materials, textures, and context cleanly in Strict Mode.
  */
 export default function Headphones3D({
+  productId = 'nova-pro',
   mode = 'hero',
   finish = 'silver',
   motionStateRef = null,
@@ -113,7 +114,13 @@ export default function Headphones3D({
     const width = Math.max(container.clientWidth, 1);
     const height = Math.max(container.clientHeight, 1);
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
-    camera.position.set(0, preset.cameraY, preset.cameraZ);
+    const cameraZ =
+      productId === 'nova-buds'
+        ? 4.6
+        : productId === 'nova-sound' || productId === 'nova-dac'
+          ? 5.0
+          : preset.cameraZ;
+    camera.position.set(0, preset.cameraY, cameraZ);
     camera.lookAt(0, 0, 0);
     renderer.setSize(width, height, false);
 
@@ -134,8 +141,8 @@ export default function Headphones3D({
     fillLight.position.set(0, -4.5, 3.5);
     scene.add(fillLight);
 
-    // Procedural NOVA PRO 3D model
-    const model = createNovaProModel();
+    // Procedural NOVA 3D model
+    const model = createProductModel(productId);
     model.setFinish(finish);
     modelRef.current = model;
     scene.add(model.root);
@@ -151,11 +158,13 @@ export default function Headphones3D({
     if (typeof initState?.posY === 'number') {
       model.root.position.y = initState.posY;
     }
-    model.setExplode(initState?.explode ?? preset.baseExplode);
-    if (mode === 'exploded' && isReducedMotion) {
-      model.root.rotation.set(0.16, -0.78, 0);
-      model.root.position.x = -0.36;
-      model.setExplode(1);
+    if (typeof model.setExplode === 'function') {
+      model.setExplode(initState?.explode ?? preset.baseExplode);
+      if (mode === 'exploded' && isReducedMotion) {
+        model.root.rotation.set(0.16, -0.78, 0);
+        model.root.position.x = -0.36;
+        model.setExplode(1);
+      }
     }
 
     // Subtle pointer parallax (desktop non-scroll-scrubbed interactive stages)
@@ -460,7 +469,7 @@ export default function Headphones3D({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [mode, interactive, isReducedMotion, motionStateRef, calloutRefs, preset, webglFailed]);
+  }, [productId, mode, interactive, isReducedMotion, motionStateRef, calloutRefs, preset, webglFailed]);
 
   if (webglFailed) {
     return (

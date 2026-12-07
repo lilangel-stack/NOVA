@@ -10,45 +10,80 @@ import Design from './sections/Design.jsx';
 import Specifications from './sections/Specifications.jsx';
 import FinalCTA from './sections/FinalCTA.jsx';
 import BuyPage from './pages/BuyPage.jsx';
+import StoreHomePage from './pages/StoreHomePage.jsx';
 import { SITE_META } from './data/content.js';
 
-const BUY_HASH = '#/comprar-nova-pro';
+function parseRouteFromHash() {
+  if (typeof window === 'undefined') {
+    return { view: 'store', productId: 'nova-pro' };
+  }
+  const hash = window.location.hash || '';
+  if (hash === '#/producto/nova-pro') {
+    return { view: 'landing', productId: 'nova-pro' };
+  }
+  if (hash.startsWith('#/comprar/')) {
+    const id = hash.replace('#/comprar/', '').trim() || 'nova-pro';
+    return { view: 'buy', productId: id };
+  }
+  if (hash === '#/comprar-nova-pro') {
+    return { view: 'buy', productId: 'nova-pro' };
+  }
+  return { view: 'store', productId: 'nova-pro' };
+}
 
 export default function App() {
   const navRef = useRef(null);
-  const [isBuyPage, setIsBuyPage] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === BUY_HASH
-  );
+  const [route, setRoute] = useState(parseRouteFromHash);
 
   useEffect(() => {
-    const syncFromHash = () => {
-      setIsBuyPage(window.location.hash === BUY_HASH);
-    };
-    window.addEventListener('hashchange', syncFromHash);
-    window.addEventListener('popstate', syncFromHash);
+    const sync = () => setRoute(parseRouteFromHash());
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
     return () => {
-      window.removeEventListener('hashchange', syncFromHash);
-      window.removeEventListener('popstate', syncFromHash);
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
     };
   }, []);
 
-  const handleOpenBuyPage = useCallback(() => {
-    if (window.location.hash !== BUY_HASH) {
-      window.history.pushState(null, '', BUY_HASH);
+  const navigate = useCallback((nextHash, nextRoute) => {
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash || window.location.pathname + window.location.search);
     }
-    setIsBuyPage(true);
-  }, []);
-
-  const handleBackToLanding = useCallback(() => {
-    if (window.location.hash === BUY_HASH) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
-    }
-    setIsBuyPage(false);
+    setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  if (isBuyPage) {
-    return <BuyPage onBack={handleBackToLanding} />;
+  const handleOpenStore = useCallback(() => {
+    navigate('', { view: 'store', productId: 'nova-pro' });
+  }, [navigate]);
+
+  const handleOpenProductLanding = useCallback(() => {
+    navigate('#/producto/nova-pro', { view: 'landing', productId: 'nova-pro' });
+  }, [navigate]);
+
+  const handleBuyProduct = useCallback(
+    (productId = 'nova-pro') => {
+      navigate(`#/comprar/${productId}`, { view: 'buy', productId });
+    },
+    [navigate]
+  );
+
+  if (route.view === 'store') {
+    return (
+      <StoreHomePage
+        onOpenProductLanding={handleOpenProductLanding}
+        onBuyProduct={handleBuyProduct}
+      />
+    );
+  }
+
+  if (route.view === 'buy') {
+    return (
+      <BuyPage
+        productId={route.productId}
+        onBack={handleOpenStore}
+      />
+    );
   }
 
   return (
@@ -57,7 +92,7 @@ export default function App() {
         {SITE_META.skipToContent}
       </a>
 
-      <Navbar ref={navRef} />
+      <Navbar ref={navRef} onOpenStore={handleOpenStore} />
 
       <main id="main-content" tabIndex={-1}>
         <Hero navRef={navRef} />
@@ -66,7 +101,7 @@ export default function App() {
         <Immersion />
         <Design />
         <Specifications />
-        <FinalCTA onBuy={handleOpenBuyPage} />
+        <FinalCTA onBuy={() => handleBuyProduct('nova-pro')} />
       </main>
 
       <Footer />

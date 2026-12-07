@@ -15,6 +15,7 @@ const FALLBACK_VIEW = {
  * Three.js bundle loads asynchronously, preventing CLS and protecting LCP.
  */
 export default function HeadphonesStage({
+  productId = 'nova-pro',
   mode = 'hero',
   finish = 'silver',
   motionStateRef = null,
@@ -37,6 +38,7 @@ export default function HeadphonesStage({
       }
     >
       <Headphones3D
+        productId={productId}
         mode={mode}
         finish={finish}
         motionStateRef={motionStateRef}

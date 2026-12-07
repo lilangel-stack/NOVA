@@ -10,7 +10,7 @@ const PINNED_ANCHORS = new Set(['#producto', '#tecnologia', '#inmersion']);
  * Fixed minimal translucent navbar with smooth Lenis anchor navigation
  * and an accessible mobile navigation drawer (Escape close + focus return).
  */
-const Navbar = forwardRef(function Navbar(_, ref) {
+const Navbar = forwardRef(function Navbar({ onOpenStore }, ref) {
   const { scrollTo, stop, start } = useLenis();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -98,8 +98,15 @@ const Navbar = forwardRef(function Navbar(_, ref) {
         <a
           href="#inicio"
           className="navbar__brand"
-          aria-label={NAVBAR_CONTENT.brandAriaLabel}
-          onClick={(e) => handleAnchorClick(e, '#inicio')}
+          aria-label={onOpenStore ? 'Volver a la tienda NOVA' : NAVBAR_CONTENT.brandAriaLabel}
+          onClick={(e) => {
+            if (onOpenStore) {
+              e.preventDefault();
+              onOpenStore();
+              return;
+            }
+            handleAnchorClick(e, '#inicio');
+          }}
         >
           <span className="navbar__brand-mark" aria-hidden="true" />
           <span className="navbar__brand-text">{NAVBAR_CONTENT.brand}</span>

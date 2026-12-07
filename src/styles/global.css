@@ -1844,6 +1844,268 @@ blockquote {
 }
 
 /* ========================================================================== */
+/* STORE HOME PAGE (NOVA E-COMMERCE ECOSYSTEM)                                */
+/* ========================================================================== */
+
+.store-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.store-main {
+  flex: 1;
+  padding-top: calc(var(--nav-height) + var(--space-8));
+}
+
+.navbar__link--active {
+  color: var(--color-text);
+}
+
+.store-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.store-hero__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.store-hero__title {
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.store-hero__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.store-hero__subtitle {
+  font-size: var(--text-body-lg);
+  color: var(--color-muted-high);
+  line-height: var(--leading-body);
+}
+
+.store-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-accent-bright);
+  transition: opacity var(--duration-fast) var(--ease-out-smooth);
+}
+
+.store-hero__link:hover {
+  opacity: 0.8;
+}
+
+.store-categories {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.store-categories__rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.store-cat-pill {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline-strong);
+  background-color: var(--color-surface);
+  color: var(--color-muted-high);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-smooth),
+    color var(--duration-fast) var(--ease-out-smooth),
+    border-color var(--duration-fast) var(--ease-out-smooth);
+}
+
+.store-cat-pill:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.store-cat-pill--active {
+  background: var(--color-accent-gradient);
+  color: var(--color-bg);
+  border-color: transparent;
+}
+
+.store-catalog {
+  padding-bottom: clamp(5rem, 10vw, 8rem);
+}
+
+.store-catalog__header {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.store-catalog__title {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text);
+}
+
+.store-catalog__muted {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.store-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  border: var(--border-hairline);
+  background: radial-gradient(
+    ellipse 85% 70% at 50% 62%,
+    #191a20 0%,
+    #111115 58%,
+    #0b0b0e 100%
+  );
+  transition:
+    border-color var(--duration-fast) var(--ease-out-smooth),
+    transform var(--duration-fast) var(--ease-out-smooth);
+}
+
+.store-card:hover {
+  border-color: rgba(232, 232, 237, 0.24);
+  transform: translate3d(0, -3px, 0);
+}
+
+.store-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.store-card__badge {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-accent);
+}
+
+.store-card__name {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.store-card__price {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-accent-bright);
+}
+
+.store-card__tagline {
+  font-size: var(--text-body);
+  color: var(--color-muted);
+  max-width: 38ch;
+}
+
+.store-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-3);
+}
+
+.store-card__render {
+  width: min(320px, 100%);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.store-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Featured NOVA PRO Spotlight */
+.store-spotlight {
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  background: radial-gradient(
+    ellipse 70% 60% at 72% 50%,
+    rgba(232, 232, 237, 0.08) 0%,
+    rgba(5, 5, 5, 0) 70%
+  );
+}
+
+.store-spotlight__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.store-spotlight__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.store-spotlight__title {
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+}
+
+.store-spotlight__subtitle {
+  font-size: var(--text-body-lg);
+  color: var(--color-muted-high);
+  max-width: 42ch;
+}
+
+.store-spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.store-spotlight__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.store-spotlight__stage {
+  width: min(440px, 100%);
+  min-height: 360px;
+}
+
+/* ========================================================================== */
 /* RESPONSIVE BREAKPOINTS (<=1440, <=1024, <=768, <=480)                      */
 /* ========================================================================== */
 
@@ -1899,6 +2161,11 @@ blockquote {
 
   .buy-hero__visual {
     position: static;
+  }
+
+  .store-hero,
+  .store-spotlight__grid {
+    grid-template-columns: 1fr;
   }
 
   .tech-stat__media {
@@ -1973,6 +2240,10 @@ blockquote {
   }
 
   .buy-box__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .store-grid {
     grid-template-columns: 1fr;
   }
 

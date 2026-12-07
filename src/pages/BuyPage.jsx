@@ -5,17 +5,21 @@ import {
   Briefcase,
   Cable,
   Check,
+  Cpu,
+  Disc,
   Headphones,
   Minus,
   Plus,
   RotateCcw,
   ShieldCheck,
+  Speaker,
   Truck,
 } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Footer from '../components/Footer.jsx';
 import HeadphonesStage from '../components/HeadphonesStage.jsx';
-import { BUY_PAGE_CONTENT, FINAL_CTA_CONTENT, SITE_META } from '../data/content.js';
+import { BUY_PAGE_CONTENT, SITE_META } from '../data/content.js';
+import { getProductById } from '../data/products.js';
 
 const ICON_MAP = {
   Truck,
@@ -25,26 +29,32 @@ const ICON_MAP = {
   Briefcase,
   Cable,
   BookOpen,
+  Disc,
+  Speaker,
+  Cpu,
 };
 
 /**
- * Dedicated product purchase page for NOVA PRO.
- * Displays the live 3D studio showcase, price, finish/quantity configurator,
- * conceptual order confirmation, and "What's in the box" breakdown.
+ * Dedicated product purchase page supporting every NOVA ecosystem product.
+ * Displays the live interactive 3D studio showcase, live finish color switching,
+ * price, quantity configurator, conceptual confirmation, and box contents.
  */
-export default function BuyPage({ onBack }) {
-  const [selectedFinish, setSelectedFinish] = useState(BUY_PAGE_CONTENT.finishes[0].id);
+export default function BuyPage({ productId = 'nova-pro', onBack }) {
+  const product = getProductById(productId);
+  const [selectedFinish, setSelectedFinish] = useState(product.finishes[0].id);
   const [quantity, setQuantity] = useState(1);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+    setSelectedFinish(product.finishes[0].id);
+    setQuantity(1);
+    setOrderConfirmed(false);
+  }, [product]);
 
   const currentFinish =
-    BUY_PAGE_CONTENT.finishes.find((f) => f.id === selectedFinish) ||
-    BUY_PAGE_CONTENT.finishes[0];
-  const totalPrice = BUY_PAGE_CONTENT.unitPrice * quantity;
+    product.finishes.find((f) => f.id === selectedFinish) || product.finishes[0];
+  const totalPrice = product.unitPrice * quantity;
 
   return (
     <div className="buy-page">
@@ -57,10 +67,10 @@ export default function BuyPage({ onBack }) {
         <div className="container navbar__inner">
           <button type="button" className="buy-header__back" onClick={onBack}>
             <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
-            <span>{BUY_PAGE_CONTENT.backLabel}</span>
+            <span>Volver a la tienda</span>
           </button>
 
-          <span className="navbar__brand-text" aria-label={SITE_META.productName}>
+          <span className="navbar__brand-text" aria-label={product.name}>
             {SITE_META.brand}
           </span>
         </div>
@@ -75,35 +85,36 @@ export default function BuyPage({ onBack }) {
           <div className="buy-hero__visual">
             <div className="buy-hero__glow" aria-hidden="true" />
             <HeadphonesStage
+              productId={product.id}
               mode="cta"
               finish={selectedFinish}
               className="buy-hero__stage"
-              ariaLabel={FINAL_CTA_CONTENT.productAlt}
+              ariaLabel={`Modelo 3D interactivo de ${product.name}`}
             />
           </div>
 
           <div className="buy-hero__panel">
-            <span className="eyebrow">{BUY_PAGE_CONTENT.eyebrow}</span>
+            <span className="eyebrow">{product.badge}</span>
             <h1 id="buy-page-heading" className="buy-hero__title">
-              {BUY_PAGE_CONTENT.title}
+              Comprar {product.name}
             </h1>
-            <p className="buy-hero__subtitle">{BUY_PAGE_CONTENT.subtitle}</p>
+            <p className="buy-hero__subtitle">{product.subtitle}</p>
 
             <div className="buy-hero__price-block hairline-bottom">
               <p className="buy-hero__price text-silver">
-                ${BUY_PAGE_CONTENT.unitPrice} {BUY_PAGE_CONTENT.currency}
+                ${product.unitPrice} {product.currency}
               </p>
               <p className="buy-hero__price-note">{BUY_PAGE_CONTENT.priceNote}</p>
             </div>
 
-            {/* Finish selector */}
+            {/* Finish selector — updates the live 3D PBR model color */}
             <div className="buy-option">
               <span className="buy-option__label">
                 {BUY_PAGE_CONTENT.finishLabel}:{' '}
                 <strong className="buy-option__value">{currentFinish.name}</strong>
               </span>
               <div className="buy-finishes" role="group" aria-label={BUY_PAGE_CONTENT.finishLabel}>
-                {BUY_PAGE_CONTENT.finishes.map((finish) => {
+                {product.finishes.map((finish) => {
                   const active = finish.id === selectedFinish;
                   return (
                     <button
@@ -166,7 +177,7 @@ export default function BuyPage({ onBack }) {
               <div className="buy-total">
                 <span className="buy-option__label">{BUY_PAGE_CONTENT.totalLabel}</span>
                 <p className="buy-total__value">
-                  ${totalPrice} {BUY_PAGE_CONTENT.currency}
+                  ${totalPrice} {product.currency}
                 </p>
               </div>
             </div>
@@ -190,8 +201,8 @@ export default function BuyPage({ onBack }) {
                   </h2>
                 </div>
                 <p className="buy-confirmation__meta">
-                  {quantity} × NOVA PRO · {currentFinish.name} · ${totalPrice}{' '}
-                  {BUY_PAGE_CONTENT.currency}
+                  {quantity} × {product.name} · {currentFinish.name} · ${totalPrice}{' '}
+                  {product.currency}
                 </p>
                 <p className="buy-confirmation__detail">
                   {BUY_PAGE_CONTENT.confirmation.detail}
@@ -232,7 +243,7 @@ export default function BuyPage({ onBack }) {
             </h2>
 
             <ul className="buy-box__grid">
-              {BUY_PAGE_CONTENT.inTheBox.map((item) => {
+              {product.inTheBox.map((item) => {
                 const Icon = ICON_MAP[item.icon];
                 return (
                   <li key={item.id} className="buy-box__item">
