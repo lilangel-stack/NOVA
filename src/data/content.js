@@ -255,7 +255,50 @@ export const BUY_PAGE_CONTENT = {
 
 export const FOOTER_CONTENT = {
   brand: 'NOVA',
+  tagline:
+    'Ingeniería acústica y diseño industrial de precisión. Una nueva dimensión de audio.',
+  backToTopLabel: 'Volver arriba',
+  columns: [
+    {
+      id: 'products',
+      title: 'Descubrir',
+      links: [
+        { label: 'NOVA PRO', href: '#/producto/nova-pro' },
+        { label: 'NOVA BUDS', href: '#/producto/nova-buds' },
+        { label: 'NOVA SOUND', href: '#/producto/nova-sound' },
+        { label: 'NOVA DAC', href: '#/producto/nova-dac' },
+      ],
+    },
+    {
+      id: 'store',
+      title: 'Tienda',
+      links: [
+        { label: 'Tienda NOVA', href: '#/' },
+        { label: 'Comprar NOVA PRO', href: '#/comprar/nova-pro' },
+        { label: 'Comprar NOVA BUDS', href: '#/comprar/nova-buds' },
+        { label: 'Comprar NOVA SOUND', href: '#/comprar/nova-sound' },
+        { label: 'Comprar NOVA DAC', href: '#/comprar/nova-dac' },
+      ],
+    },
+    {
+      id: 'highlights',
+      title: 'Tecnología',
+      links: [
+        { label: 'Cancelación de ruido inteligente', href: '#/producto/nova-pro' },
+        { label: 'Audio espacial 360°', href: '#/producto/nova-sound' },
+        { label: 'Audio Hi-Fi 32-bit', href: '#/producto/nova-dac' },
+        { label: 'Silencio portátil', href: '#/producto/nova-buds' },
+      ],
+    },
+  ],
+  author: {
+    eyebrow: 'Diseño y desarrollo',
+    name: 'Ángel Flórez',
+    role: 'Frontend & Experiencias Web 3D',
+    email: 'santiagoflorezsalazar@gmail.com',
+    stack: 'React · Vite · Three.js · GSAP · Lenis',
+  },
   disclaimer:
-    'NOVA PRO es un producto conceptual ficticio creado con fines demostrativos.',
-  copyright: '© 2026 NOVA Audio. Todos los derechos reservados.',
+    'NOVA Audio y todos los productos mostrados son conceptos ficticios creados con fines demostrativos.',
+  copyright: '© 2026 NOVA Audio · Creado por Ángel Flórez. Todos los derechos reservados.',
 };
