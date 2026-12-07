@@ -2100,13 +2100,14 @@ blockquote {
   }
 }
 
-.buy-finish-btn:hover {
+.buy-finish-btn:not(.buy-finish-btn--active):hover {
   border-color: rgba(255, 255, 255, 0.32);
   background-color: var(--glass-bg-hover);
   color: var(--color-text);
 }
 
-.buy-finish-btn--active {
+.buy-finish-btn--active,
+.buy-finish-btn--active:hover {
   border-color: #ffffff;
   color: #050505;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.32), 0 0 24px rgba(255, 255, 255, 0.26);
@@ -2459,14 +2460,15 @@ blockquote {
   }
 }
 
-.store-cat-pill:hover {
+.store-cat-pill:not(.store-cat-pill--active):hover {
   color: var(--color-text);
   background-color: var(--glass-bg-hover);
   border-color: rgba(255, 255, 255, 0.32);
   transform: translate3d(0, -1px, 0);
 }
 
-.store-cat-pill--active {
+.store-cat-pill--active,
+.store-cat-pill--active:hover {
   color: #050505;
   border-color: #ffffff;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 24px rgba(255, 255, 255, 0.28);
