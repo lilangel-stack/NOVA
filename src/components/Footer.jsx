@@ -56,7 +56,6 @@ export default function Footer() {
             onClick={handleBackToTop}
           >
             <span>{FOOTER_CONTENT.backToTopLabel}</span>
-            <ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
 

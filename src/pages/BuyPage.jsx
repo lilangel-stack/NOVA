@@ -126,7 +126,12 @@ export default function BuyPage({ productId = 'nova-pro', initialFinish = null, 
                       type="button"
                       className={`buy-finish-btn ${active ? 'buy-finish-btn--active' : ''}`}
                       aria-pressed={active}
-                      onClick={() => {
+                      onClick={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = e.clientX ? `${e.clientX - rect.left}px` : '50%';
+                        const y = e.clientY ? `${e.clientY - rect.top}px` : '50%';
+                        e.currentTarget.style.setProperty('--rx', x);
+                        e.currentTarget.style.setProperty('--ry', y);
                         setSelectedFinish(finish.id);
                         setOrderConfirmed(false);
                       }}
@@ -136,7 +141,7 @@ export default function BuyPage({ productId = 'nova-pro', initialFinish = null, 
                         style={{ backgroundColor: finish.swatch }}
                         aria-hidden="true"
                       />
-                      <span>{finish.name}</span>
+                      <span className="pill-label">{finish.name}</span>
                     </button>
                   );
                 })}

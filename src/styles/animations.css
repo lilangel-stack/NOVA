@@ -27,6 +27,34 @@
   }
 }
 
+/* Radiant pure-white click-origin dispersion burst for buttons */
+@keyframes buttonWhiteDisperse {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(-50%, -50%, 0) scale(0);
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.25);
+  }
+}
+
+/* Persistent white flood wave for active toggle pills & finish buttons */
+@keyframes pillWhiteFlood {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(-50%, -50%, 0) scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+}
+
 .animate-ambient-breathe {
   animation: ambientBreathe var(--duration-ambient) var(--ease-in-out-smooth)
     infinite;
@@ -52,8 +80,16 @@
   }
 
   .animate-ambient-breathe,
-  .animate-scroll-cue {
+  .animate-scroll-cue,
+  .btn__ripple {
     animation: none;
+  }
+
+  .store-cat-pill--active::before,
+  .buy-finish-btn--active::before {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
   }
 
   *,

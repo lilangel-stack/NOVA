@@ -120,9 +120,16 @@ export default function StoreHomePage({ onOpenProductLanding, onBuyProduct }) {
                   role="tab"
                   aria-selected={selected}
                   className={`store-cat-pill ${selected ? 'store-cat-pill--active' : ''}`}
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = e.clientX ? `${e.clientX - rect.left}px` : '50%';
+                    const y = e.clientY ? `${e.clientY - rect.top}px` : '50%';
+                    e.currentTarget.style.setProperty('--rx', x);
+                    e.currentTarget.style.setProperty('--ry', y);
+                    setActiveCategory(cat.id);
+                  }}
                 >
-                  {cat.label}
+                  <span className="pill-label">{cat.label}</span>
                 </button>
               );
             })}

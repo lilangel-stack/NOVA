@@ -257,7 +257,7 @@ export const FOOTER_CONTENT = {
   brand: 'NOVA',
   tagline:
     'Ingeniería acústica y diseño industrial de precisión. Una nueva dimensión de audio.',
-  backToTopLabel: 'Volver arriba',
+  backToTopLabel: 'Vuelve a la pagina',
   columns: [
     {
       id: 'products',
