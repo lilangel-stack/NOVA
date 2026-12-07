@@ -1384,6 +1384,57 @@ blockquote {
   height: auto;
 }
 
+.final-cta__swatches {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.final-cta__swatch-list {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.final-cta__swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color var(--duration-fast) var(--ease-out-smooth),
+    transform var(--duration-fast) var(--ease-out-smooth);
+}
+
+.final-cta__swatch-btn:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: scale(1.06);
+}
+
+.final-cta__swatch-btn--active {
+  border-color: var(--color-accent-bright);
+  box-shadow: 0 0 0 3px rgba(232, 232, 237, 0.14);
+}
+
+.final-cta__swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.final-cta__swatch-name {
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-muted-high);
+}
+
 .final-cta__title {
   max-width: 18ch;
   font-size: var(--text-h1);

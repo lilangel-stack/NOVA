@@ -12,23 +12,25 @@ import FinalCTA from './sections/FinalCTA.jsx';
 import BuyPage from './pages/BuyPage.jsx';
 import StoreHomePage from './pages/StoreHomePage.jsx';
 import { SITE_META } from './data/content.js';
+import { getProductLanding } from './data/productLandings.js';
 
 function parseRouteFromHash() {
   if (typeof window === 'undefined') {
-    return { view: 'store', productId: 'nova-pro' };
+    return { view: 'store', productId: 'nova-pro', finish: null };
   }
   const hash = window.location.hash || '';
-  if (hash === '#/producto/nova-pro') {
-    return { view: 'landing', productId: 'nova-pro' };
+  if (hash.startsWith('#/producto/')) {
+    const id = hash.replace('#/producto/', '').trim() || 'nova-pro';
+    return { view: 'landing', productId: id, finish: null };
   }
   if (hash.startsWith('#/comprar/')) {
     const id = hash.replace('#/comprar/', '').trim() || 'nova-pro';
-    return { view: 'buy', productId: id };
+    return { view: 'buy', productId: id, finish: null };
   }
   if (hash === '#/comprar-nova-pro') {
-    return { view: 'buy', productId: 'nova-pro' };
+    return { view: 'buy', productId: 'nova-pro', finish: null };
   }
-  return { view: 'store', productId: 'nova-pro' };
+  return { view: 'store', productId: 'nova-pro', finish: null };
 }
 
 export default function App() {
@@ -47,23 +49,34 @@ export default function App() {
 
   const navigate = useCallback((nextHash, nextRoute) => {
     if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash || window.location.pathname + window.location.search);
+      window.history.pushState(
+        null,
+        '',
+        nextHash || window.location.pathname + window.location.search
+      );
     }
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const handleOpenStore = useCallback(() => {
-    navigate('', { view: 'store', productId: 'nova-pro' });
+    navigate('', { view: 'store', productId: 'nova-pro', finish: null });
   }, [navigate]);
 
-  const handleOpenProductLanding = useCallback(() => {
-    navigate('#/producto/nova-pro', { view: 'landing', productId: 'nova-pro' });
-  }, [navigate]);
+  const handleOpenProductLanding = useCallback(
+    (productId = 'nova-pro') => {
+      navigate(`#/producto/${productId}`, {
+        view: 'landing',
+        productId,
+        finish: null,
+      });
+    },
+    [navigate]
+  );
 
   const handleBuyProduct = useCallback(
-    (productId = 'nova-pro') => {
-      navigate(`#/comprar/${productId}`, { view: 'buy', productId });
+    (productId = 'nova-pro', finish = null) => {
+      navigate(`#/comprar/${productId}`, { view: 'buy', productId, finish });
     },
     [navigate]
   );
@@ -81,13 +94,16 @@ export default function App() {
     return (
       <BuyPage
         productId={route.productId}
+        initialFinish={route.finish}
         onBack={handleOpenStore}
       />
     );
   }
 
+  const landing = getProductLanding(route.productId);
+
   return (
-    <LenisProvider>
+    <LenisProvider key={landing.productId}>
       <a className="skip-link" href="#main-content">
         {SITE_META.skipToContent}
       </a>
@@ -95,13 +111,36 @@ export default function App() {
       <Navbar ref={navRef} onOpenStore={handleOpenStore} />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero navRef={navRef} />
-        <ProductReveal />
-        <Technology />
-        <Immersion />
-        <Design />
-        <Specifications />
-        <FinalCTA onBuy={() => handleBuyProduct('nova-pro')} />
+        <Hero
+          navRef={navRef}
+          productId={landing.productId}
+          content={landing.hero}
+        />
+        <ProductReveal
+          productId={landing.productId}
+          content={landing.reveal}
+        />
+        <Technology
+          productId={landing.productId}
+          content={landing.technology}
+        />
+        <Immersion
+          productId={landing.productId}
+          content={landing.immersion}
+        />
+        <Design
+          productId={landing.productId}
+          content={landing.design}
+        />
+        <Specifications
+          productId={landing.productId}
+          content={landing.specifications}
+        />
+        <FinalCTA
+          productId={landing.productId}
+          content={landing.finalCta}
+          onBuy={(chosenFinish) => handleBuyProduct(landing.productId, chosenFinish)}
+        />
       </main>
 
       <Footer />

@@ -76,18 +76,18 @@ const SHOT_PRESETS = {
   },
 };
 
-let cachedShotsPromise = null;
+const cachedShotsMap = new Map();
 
 /**
- * Renders all studio shots in one single offscreen WebGL pass and caches
- * their PNG data URLs in memory for the lifetime of the session.
+ * Renders all 6 editorial studio shots for a given NOVA product in one single
+ * temporary offscreen WebGL pass and caches the PNG data URLs per productId.
  */
-export function getStudioShots() {
-  if (cachedShotsPromise) {
-    return cachedShotsPromise;
+export function getStudioShots(productId = 'nova-pro') {
+  if (cachedShotsMap.has(productId)) {
+    return cachedShotsMap.get(productId);
   }
 
-  cachedShotsPromise = new Promise((resolve) => {
+  const promise = new Promise((resolve) => {
     if (typeof document === 'undefined') {
       resolve(null);
       return;
@@ -126,9 +126,11 @@ export function getStudioShots() {
     fillLight.position.set(0, -4.5, 3.5);
     scene.add(fillLight);
 
-    const model = createNovaProModel();
+    const model = createProductModel(productId);
     scene.add(model.root);
 
+    // Compact products sit slightly closer to the studio camera for lush editorial framing
+    const zScale = productId === 'nova-pro' ? 1 : productId === 'nova-buds' ? 0.76 : 0.82;
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
     const results = {};
 
@@ -140,12 +142,21 @@ export function getStudioShots() {
         rimLight.intensity = preset.rimBoost ? 3.2 : 2.1;
 
         camera.aspect = preset.width / preset.height;
-        camera.position.set(...preset.cameraPos);
-        camera.lookAt(...preset.lookAt);
+        const [cx, cy, cz] = preset.cameraPos;
+        const [lx, ly, lz] =
+          name === 'detail' && productId !== 'nova-pro' ? [0.22, 0.08, 0.1] : preset.lookAt;
+        camera.position.set(
+          name === 'detail' && productId !== 'nova-pro' ? 0.75 : cx * zScale,
+          name === 'detail' && productId !== 'nova-pro' ? 0.25 : cy,
+          cz * zScale
+        );
+        camera.lookAt(lx, ly, lz);
         camera.updateProjectionMatrix();
 
         model.root.rotation.set(preset.rotX, preset.rotY, preset.rotZ);
-        model.setExplode(preset.explode);
+        if (typeof model.setExplode === 'function') {
+          model.setExplode(preset.explode);
+        }
         model.root.updateMatrixWorld(true);
 
         renderer.render(scene, camera);
@@ -156,7 +167,6 @@ export function getStudioShots() {
         };
       });
     } catch {
-      // Fallback gracefully to SVG if toDataURL fails
       model.dispose();
       envStandard.dispose();
       envRim.dispose();
@@ -174,7 +184,8 @@ export function getStudioShots() {
     resolve(results);
   });
 
-  return cachedShotsPromise;
+  cachedShotsMap.set(productId, promise);
+  return promise;
 }
 
 const CATALOG_PRESETS = {

@@ -16,18 +16,20 @@ const FALLBACK_SVG_VIEW = {
  * Renders the lightweight inline SVG immediately as zero-CLS fallback while loading.
  */
 export default function HeadphonesRender({
+  productId = 'nova-pro',
   shot = 'metallic',
   className = '',
-  ariaLabel = 'Render 3D de los audífonos NOVA PRO',
+  ariaLabel = 'Render 3D de producto NOVA',
   decorative = false,
 }) {
   const [imageData, setImageData] = useState(null);
 
   useEffect(() => {
     let active = true;
+    setImageData(null);
 
     import('../three/renderStudioShots.js')
-      .then(({ getStudioShots }) => getStudioShots())
+      .then(({ getStudioShots }) => getStudioShots(productId))
       .then((shots) => {
         if (active && shots && shots[shot]) {
           setImageData(shots[shot]);
@@ -40,7 +42,7 @@ export default function HeadphonesRender({
     return () => {
       active = false;
     };
-  }, [shot]);
+  }, [productId, shot]);
 
   if (!imageData) {
     return (

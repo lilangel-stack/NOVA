@@ -399,19 +399,18 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
           onUpdate: (self) => {
             if (!explodeMotionState) return;
             const p = self.progress;
+            const count = Math.max(pieces.length, 1);
+            const startWindow = 0.07;
+            const endWindow = 0.79;
 
-            if (p < 0.07 || p >= 0.8) {
+            if (p < startWindow || p >= endWindow) {
               explodeMotionState.activePiece = -1;
-            } else if (p < 0.22) {
-              explodeMotionState.activePiece = 0;
-            } else if (p < 0.37) {
-              explodeMotionState.activePiece = 1;
-            } else if (p < 0.52) {
-              explodeMotionState.activePiece = 2;
-            } else if (p < 0.66) {
-              explodeMotionState.activePiece = 3;
             } else {
-              explodeMotionState.activePiece = 4;
+              const normalized = (p - startWindow) / (endWindow - startWindow);
+              explodeMotionState.activePiece = Math.min(
+                count - 1,
+                Math.floor(normalized * count)
+              );
             }
           },
         },
@@ -488,30 +487,25 @@ export function animateTechnology(sectionEl, explodeMotionState = null) {
           );
       }
 
-      // Synchronized piece description cross-fades inside the floating connected callout
-      const transitions = [
-        { outIdx: 0, inIdx: 1, at: 0.2 },
-        { outIdx: 1, inIdx: 2, at: 0.35 },
-        { outIdx: 2, inIdx: 3, at: 0.5 },
-        { outIdx: 3, inIdx: 4, at: 0.64 },
-      ];
+      // Synchronized piece description cross-fades dynamically distributed across N pieces
+      const pieceCount = pieces.length;
+      const startWindow = 0.07;
+      const endWindow = 0.79;
+      const slice = (endWindow - startWindow) / Math.max(pieceCount, 1);
 
-      transitions.forEach(({ outIdx, inIdx, at }) => {
-        if (pieces[outIdx]) {
-          disassemblyTl.to(
-            pieces[outIdx],
-            { opacity: 0, y: -12, duration: 0.03 },
-            at
-          );
-        }
-        if (pieces[inIdx]) {
-          disassemblyTl.to(
-            pieces[inIdx],
-            { opacity: 1, y: 0, duration: 0.04 },
-            at + 0.02
-          );
-        }
-      });
+      for (let i = 0; i < pieceCount - 1; i += 1) {
+        const at = startWindow + slice * (i + 1) - 0.025;
+        disassemblyTl.to(
+          pieces[i],
+          { opacity: 0, y: -12, duration: 0.03 },
+          at
+        );
+        disassemblyTl.to(
+          pieces[i + 1],
+          { opacity: 1, y: 0, duration: 0.04 },
+          at + 0.02
+        );
+      }
     }
 
     // -------------------------------------------------------------------------

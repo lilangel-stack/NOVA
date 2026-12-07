@@ -80,7 +80,7 @@ export const PRODUCTS = [
     subtitle: 'Transductores dinámicos de 11 mm, cancelación activa y hasta 30 horas con estuche.',
     unitPrice: 179,
     currency: 'USD',
-    hasLandingExperience: false,
+    hasLandingExperience: true,
     finishes: [
       { id: 'silver', name: 'Plata anodizado', swatch: '#d2d2d7' },
       { id: 'graphite', name: 'Grafito oscuro', swatch: '#2c2c32' },
@@ -121,7 +121,7 @@ export const PRODUCTS = [
     subtitle: 'Proyección omnidireccional calibrada por sala, woofer de largo alcance y Wi-Fi / Bluetooth 5.4.',
     unitPrice: 249,
     currency: 'USD',
-    hasLandingExperience: false,
+    hasLandingExperience: true,
     finishes: [
       { id: 'silver', name: 'Plata anodizado', swatch: '#d2d2d7' },
       { id: 'graphite', name: 'Grafito oscuro', swatch: '#2c2c32' },
@@ -156,7 +156,7 @@ export const PRODUCTS = [
     subtitle: 'Conversión PCM 384 kHz / DSD256, dial rotatorio mecanizado y doble salida balanceada.',
     unitPrice: 149,
     currency: 'USD',
-    hasLandingExperience: false,
+    hasLandingExperience: true,
     finishes: [
       { id: 'silver', name: 'Plata anodizado', swatch: '#d2d2d7' },
       { id: 'graphite', name: 'Grafito oscuro', swatch: '#2c2c32' },

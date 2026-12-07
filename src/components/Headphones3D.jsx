@@ -386,18 +386,31 @@ export default function Headphones3D({
         const isCompact = (container.clientWidth || window.innerWidth) <= 768;
         const focusStrength =
           external && typeof external.focusZoom === 'number' ? external.focusZoom : 0;
+        const isSmallModel = productId !== 'nova-pro';
 
         if (nextActivePiece >= 0 && focusStrength > 0.01 && model.getPieceWorldPosition(nextActivePiece, pieceWorldPos)) {
           if (isCompact) {
             targetLookAt.set(pieceWorldPos.x * 0.65, pieceWorldPos.y - 0.25, pieceWorldPos.z);
-            targetCamPos.set(pieceWorldPos.x * 0.65 + 0.25, pieceWorldPos.y + 0.12, pieceWorldPos.z + 4.95);
+            targetCamPos.set(
+              pieceWorldPos.x * 0.65 + 0.25,
+              pieceWorldPos.y + 0.12,
+              pieceWorldPos.z + (isSmallModel ? 4.35 : 4.95)
+            );
           } else {
             targetLookAt.set(pieceWorldPos.x * 0.6 + 0.72, pieceWorldPos.y + 0.14, pieceWorldPos.z);
-            targetCamPos.set(pieceWorldPos.x * 0.6 + 0.85, pieceWorldPos.y + 0.32, pieceWorldPos.z + 4.45);
+            targetCamPos.set(
+              pieceWorldPos.x * 0.6 + 0.85,
+              pieceWorldPos.y + 0.32,
+              pieceWorldPos.z + (isSmallModel ? 3.85 : 4.45)
+            );
           }
         } else {
           targetLookAt.set(0, -0.05, 0);
-          targetCamPos.set(0, 0.14, isCompact ? 6.8 : 6.15);
+          targetCamPos.set(
+            0,
+            0.14,
+            isCompact ? (isSmallModel ? 5.8 : 6.8) : isSmallModel ? 5.2 : 6.15
+          );
         }
 
         currentCamPos.lerp(targetCamPos, 0.1);

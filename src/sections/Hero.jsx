@@ -8,11 +8,11 @@ import { useLenis } from '../hooks/useLenis.js';
 
 /**
  * S1 · Hero (100svh)
- * Presents the main product silhouette with breathing radial ambient lighting,
+ * Presents the 3D product silhouette with breathing radial ambient lighting,
  * a unified mount entrance timeline (navbar -> title -> subtitle -> product -> cue),
  * and subtle scroll-driven product parallax.
  */
-export default function Hero({ navRef }) {
+export default function Hero({ navRef, productId = 'nova-pro', content = HERO_CONTENT }) {
   const sectionRef = useRef(null);
   const { scrollTo } = useLenis();
 
@@ -20,7 +20,7 @@ export default function Hero({ navRef }) {
     () => {
       animateHero(sectionRef.current, navRef?.current ?? null);
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [productId] }
   );
 
   const handleScrollCueClick = () => {
@@ -30,33 +30,33 @@ export default function Hero({ navRef }) {
   return (
     <section
       ref={sectionRef}
-      id={HERO_CONTENT.id}
+      id={content.id}
       aria-labelledby="hero-heading"
       className="hero surface-noise"
     >
-      {/* Subtle breathing radial ambient light behind the product */}
       <div className="hero__ambient animate-ambient-breathe" aria-hidden="true" />
 
       <div className="container hero__inner">
         <div className="hero__header">
           <h1 id="hero-heading" className="hero__title">
-            {HERO_CONTENT.title}
+            {content.title}
           </h1>
-          <p className="hero__subtitle">{HERO_CONTENT.subtitle}</p>
+          <p className="hero__subtitle">{content.subtitle}</p>
         </div>
 
         <div className="hero__product-stage">
           <HeadphonesStage
+            productId={productId}
             mode="hero"
             className="hero__product-svg"
-            ariaLabel={HERO_CONTENT.productAlt}
+            ariaLabel={content.productAlt}
           />
         </div>
 
         <button
           type="button"
           className="hero__scroll-cue"
-          aria-label={HERO_CONTENT.scrollCueLabel}
+          aria-label={content.scrollCueLabel}
           onClick={handleScrollCueClick}
         >
           <span className="hero__scroll-line" aria-hidden="true" />

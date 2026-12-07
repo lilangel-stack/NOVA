@@ -78,7 +78,7 @@ export default function StoreHomePage({ onOpenProductLanding, onBuyProduct }) {
               ))}
             </ul>
 
-            <Button variant="compact" onClick={onOpenProductLanding}>
+            <Button variant="compact" onClick={() => onOpenProductLanding('nova-pro')}>
               NOVA PRO 3D
             </Button>
           </nav>
@@ -100,7 +100,7 @@ export default function StoreHomePage({ onOpenProductLanding, onBuyProduct }) {
             <button
               type="button"
               className="store-hero__link"
-              onClick={onOpenProductLanding}
+              onClick={() => onOpenProductLanding('nova-pro')}
             >
               <span>Explorar presentación NOVA PRO</span>
               <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -183,7 +183,7 @@ export default function StoreHomePage({ onOpenProductLanding, onBuyProduct }) {
                     {product.hasLandingExperience && (
                       <Button
                         variant="ghost"
-                        onClick={onOpenProductLanding}
+                        onClick={() => onOpenProductLanding(product.id)}
                       >
                         Descubrir
                       </Button>
@@ -210,7 +210,7 @@ export default function StoreHomePage({ onOpenProductLanding, onBuyProduct }) {
                 {STORE_HOME_CONTENT.spotlight.subtitle}
               </p>
               <div className="store-spotlight__actions">
-                <Button variant="primary" onClick={onOpenProductLanding}>
+                <Button variant="primary" onClick={() => onOpenProductLanding('nova-pro')}>
                   {STORE_HOME_CONTENT.spotlight.ctaExplore}
                 </Button>
                 <Button variant="ghost" onClick={() => onBuyProduct('nova-pro')}>

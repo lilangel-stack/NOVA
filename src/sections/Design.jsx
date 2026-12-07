@@ -14,23 +14,26 @@ const DESIGN_SHOT_MAP = {
 
 /**
  * S5 · Design and Materials
- * Asymmetric editorial flow with generous negative space, varied product views,
+ * Asymmetric editorial flow with generous negative space, bespoke 3D studio renders,
  * legible minimalist captions, and subtle differential parallax across layers.
  */
-export default function Design() {
+export default function Design({
+  productId = 'nova-pro',
+  content = DESIGN_CONTENT,
+}) {
   const sectionRef = useRef(null);
 
   useGSAP(
     () => {
       animateDesign(sectionRef.current);
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [productId] }
   );
 
   return (
     <section
       ref={sectionRef}
-      id={DESIGN_CONTENT.id}
+      id={content.id}
       aria-labelledby="design-heading"
       className="design"
     >
@@ -38,13 +41,13 @@ export default function Design() {
         <div className="design__header">
           <SectionTitle
             id="design-heading"
-            title={DESIGN_CONTENT.sectionLabel}
+            title={content.sectionLabel}
             size="h2"
           />
         </div>
 
         <div className="design__editorial">
-          {DESIGN_CONTENT.items.map((item, index) => {
+          {content.items.map((item, index) => {
             const isOffset = index % 2 === 1;
             const speed = isOffset ? 'medium' : 'slow';
 
@@ -59,6 +62,7 @@ export default function Design() {
                 <div className="design-item__media design-reveal">
                   <div className="design-item__media-inner">
                     <HeadphonesRender
+                      productId={productId}
                       shot={DESIGN_SHOT_MAP[item.id] || 'metallic'}
                       className="design-item__svg"
                       ariaLabel={item.visualAlt}

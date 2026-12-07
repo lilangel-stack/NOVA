@@ -4,8 +4,10 @@ import {
   BatteryCharging,
   Bluetooth,
   Cable,
+  Cpu,
   Droplets,
   Orbit,
+  Speaker,
 } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { SPECIFICATIONS_CONTENT } from '../data/content.js';
@@ -19,6 +21,8 @@ const ICON_MAP = {
   BatteryCharging,
   Cable,
   Droplets,
+  Speaker,
+  Cpu,
 };
 
 /**
@@ -26,20 +30,23 @@ const ICON_MAP = {
  * Clean, highly scannable hairline-divided 2-column list with discreet Lucide icons
  * and a restrained cascading reveal on viewport entry.
  */
-export default function Specifications() {
+export default function Specifications({
+  productId = 'nova-pro',
+  content = SPECIFICATIONS_CONTENT,
+}) {
   const sectionRef = useRef(null);
 
   useGSAP(
     () => {
       animateSpecifications(sectionRef.current);
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [productId] }
   );
 
   return (
     <section
       ref={sectionRef}
-      id={SPECIFICATIONS_CONTENT.id}
+      id={content.id}
       aria-labelledby="specs-heading"
       className="specs hairline-top"
     >
@@ -47,13 +54,13 @@ export default function Specifications() {
         <div className="specs__header">
           <SectionTitle
             id="specs-heading"
-            title={SPECIFICATIONS_CONTENT.sectionLabel}
+            title={content.sectionLabel}
             size="h2"
           />
         </div>
 
         <ul className="specs__grid">
-          {SPECIFICATIONS_CONTENT.items.map((item) => {
+          {content.items.map((item) => {
             const Icon = ICON_MAP[item.icon];
             return (
               <li key={item.id} className="spec-item">

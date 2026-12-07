@@ -39,18 +39,22 @@ const ICON_MAP = {
  * Displays the live interactive 3D studio showcase, live finish color switching,
  * price, quantity configurator, conceptual confirmation, and box contents.
  */
-export default function BuyPage({ productId = 'nova-pro', onBack }) {
+export default function BuyPage({ productId = 'nova-pro', initialFinish = null, onBack }) {
   const product = getProductById(productId);
-  const [selectedFinish, setSelectedFinish] = useState(product.finishes[0].id);
+  const validInitial =
+    initialFinish && product.finishes.some((f) => f.id === initialFinish)
+      ? initialFinish
+      : product.finishes[0].id;
+  const [selectedFinish, setSelectedFinish] = useState(validInitial);
   const [quantity, setQuantity] = useState(1);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    setSelectedFinish(product.finishes[0].id);
+    setSelectedFinish(validInitial);
     setQuantity(1);
     setOrderConfirmed(false);
-  }, [product]);
+  }, [product, validInitial]);
 
   const currentFinish =
     product.finishes.find((f) => f.id === selectedFinish) || product.finishes[0];
