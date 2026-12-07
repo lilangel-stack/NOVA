@@ -223,7 +223,7 @@ blockquote {
     rgba(255, 255, 255, 0) 100%
   );
   transform: translate3d(-50%, -50%, 0) scale(0);
-  animation: buttonWhiteDisperse 0.66s var(--ease-out-smooth) forwards;
+  animation: buttonWhiteDisperse 1.25s cubic-bezier(0.22, 0.68, 0.36, 1) forwards;
   pointer-events: none;
 }
 
@@ -333,6 +333,11 @@ blockquote {
   background: #ffffff !important;
   color: #050505 !important;
   border-color: #ffffff !important;
+  transition:
+    background-color 0.55s ease 0.22s,
+    color 0.45s ease 0.18s,
+    border-color 0.45s ease,
+    box-shadow 0.55s ease;
   box-shadow:
     0 0 0 2px rgba(255, 255, 255, 0.38),
     0 0 28px rgba(255, 255, 255, 0.36),
@@ -2072,10 +2077,10 @@ blockquote {
   font-size: 0.9375rem;
   font-weight: 500;
   transition:
-    border-color 0.3s var(--ease-out-smooth),
-    color 0.28s var(--ease-out-smooth),
-    background-color 0.3s var(--ease-out-smooth),
-    box-shadow 0.3s var(--ease-out-smooth);
+    border-color 0.55s var(--ease-out-smooth),
+    color 0.6s ease,
+    background-color 0.55s var(--ease-out-smooth),
+    box-shadow 0.55s var(--ease-out-smooth);
 }
 
 .buy-finish-btn::before {
@@ -2114,7 +2119,7 @@ blockquote {
 }
 
 .buy-finish-btn--active::before {
-  animation: pillWhiteFlood 0.55s var(--ease-out-smooth) forwards;
+  animation: pillWhiteFlood 1.05s cubic-bezier(0.25, 0.72, 0.35, 1) forwards;
 }
 
 .buy-finish-btn__swatch {
@@ -2431,10 +2436,10 @@ blockquote {
   font-size: 0.9375rem;
   font-weight: 500;
   transition:
-    background-color 0.3s var(--ease-out-smooth),
-    color 0.28s var(--ease-out-smooth),
-    border-color 0.3s var(--ease-out-smooth),
-    box-shadow 0.3s var(--ease-out-smooth),
+    background-color 0.55s var(--ease-out-smooth),
+    color 0.6s ease,
+    border-color 0.55s var(--ease-out-smooth),
+    box-shadow 0.55s var(--ease-out-smooth),
     transform var(--duration-fast) var(--ease-out-smooth);
 }
 
@@ -2475,7 +2480,7 @@ blockquote {
 }
 
 .store-cat-pill--active::before {
-  animation: pillWhiteFlood 0.55s var(--ease-out-smooth) forwards;
+  animation: pillWhiteFlood 1.05s cubic-bezier(0.25, 0.72, 0.35, 1) forwards;
 }
 
 .store-catalog {

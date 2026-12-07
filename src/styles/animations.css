@@ -30,23 +30,23 @@
 /* Radiant pure-white click-origin dispersion burst for buttons */
 @keyframes buttonWhiteDisperse {
   0% {
-    opacity: 0.95;
+    opacity: 0.98;
     transform: translate3d(-50%, -50%, 0) scale(0);
   }
-  55% {
-    opacity: 0.85;
+  65% {
+    opacity: 0.92;
     transform: translate3d(-50%, -50%, 0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(1.25);
+    transform: translate3d(-50%, -50%, 0) scale(1.22);
   }
 }
 
-/* Persistent white flood wave for active toggle pills & finish buttons */
+/* Smooth visible white flood wave for active toggle pills & finish buttons */
 @keyframes pillWhiteFlood {
   0% {
-    opacity: 0.95;
+    opacity: 0.96;
     transform: translate3d(-50%, -50%, 0) scale(0);
   }
   100% {

@@ -48,11 +48,11 @@ const Button = forwardRef(function Button(
 
     const rippleTimer = window.setTimeout(() => {
       setRipples((prev) => prev.filter((r) => r.id !== id));
-    }, 680);
+    }, 1320);
 
     const activeTimer = window.setTimeout(() => {
       setIsActivated(false);
-    }, 1150);
+    }, 1650);
 
     timersRef.current.push(rippleTimer, activeTimer);
   };
